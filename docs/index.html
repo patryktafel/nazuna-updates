@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nazuna - przeglądarka</title>
-<meta name="description" content="Nazuna: szybka i prywatna przeglądarka dla Windows i Linuksa w pięciu wyglądach - Lawendowa mgła, Washi (japoński ogród sakury), Engawa (ogród widziany z werandy), Satoyama (wioska pod górą Fuji) i Klasyczny.">
+<meta name="description" content="Nazuna: szybka i prywatna przeglądarka dla Windows i Linux w pięciu wyglądach - Lawendowa mgła, Washi (japoński ogród sakury), Engawa (ogród widziany z werandy), Satoyama (wioska pod górą Fuji) i Klasyczny.">
 <meta property="og:title" content="Nazuna - przeglądarka w pięciu wyglądach">
 <meta property="og:description" content="Lawendowa mgła, Washi, Engawa, Satoyama, Klasyczny. Bloker reklam, osobne ciasteczka dla każdej strony, bez konta i bez AI.">
 <meta property="og:image" content="img/washi-noc-nowa-karta.jpg">
@@ -278,7 +278,7 @@ footer .zrodla b { color: var(--tekst); }
       <ellipse class="pl p4" cx="27" cy="50" rx="21" ry="14"/>
       <circle class="sr" cx="50" cy="50" r="9"/>
     </svg>
-    <span class="etykieta" id="wersja">Nowość: wersja dla Linuksa</span>
+    <span class="etykieta" id="wersja">Nowość: wersja dla Linux</span>
     <h1>Nazuna w <em id="tytulStylu">Lawendowej mgle.</em></h1>
     <p class="lead" id="opisStylu">Miękkie plamy koloru, pasek jak matowe szkło i nowa karta, na którą chce się patrzeć.</p>
     <div class="przymiarka">Przymierz wygląd</div>
@@ -299,7 +299,7 @@ footer .zrodla b { color: var(--tekst); }
       </a>
       <a class="przycisk drugi" data-pobierz-linux href="https://github.com/patryktafel/nazuna-updates/releases/latest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-        Pobierz dla Linuksa
+        Pobierz dla Linux
       </a>
       <small>Darmowa · bez konta · Windows 10 i 11 · Ubuntu, Debian i pochodne (paczka .deb, 64 bity)</small>
     </div>
@@ -521,7 +521,7 @@ footer .zrodla b { color: var(--tekst); }
 <footer>
   <div class="wrap">
     <p class="zrodla"><b>Oficjalne źródła Nazuny</b> to wyłącznie <a href="https://patryktafel.github.io/nazuna-updates/">patryktafel.github.io/nazuna-updates</a> oraz <a href="https://github.com/patryktafel/nazuna-updates/releases">github.com/patryktafel/nazuna-updates</a>. Nazuna pobrana z innego miejsca nie jest oficjalna i może zawierać złośliwe oprogramowanie.</p>
-    <p>Nazuna · przeglądarka dla Windows i Linuksa · stworzona przez <a href="https://github.com/patryktafel">Tafel</a></p>
+    <p>Nazuna · przeglądarka dla Windows i Linux · stworzona przez <a href="https://github.com/patryktafel">Tafel</a></p>
     <p>Zakładki i liczby na zdjęciach są przykładowe.</p>
   </div>
 </footer>
@@ -572,7 +572,7 @@ fetch('https://api.github.com/repos/patryktafel/nazuna-updates/releases/latest',
   .then(function (rel) {
     if (!rel) return;
     var wersja = String(rel.tag_name || '').replace(/^v/, '');
-    if (wersja) document.getElementById('wersja').textContent = 'Wersja ' + wersja + ' · nowość: wersja dla Linuksa';
+    if (wersja) document.getElementById('wersja').textContent = 'Wersja ' + wersja + ' · nowość: wersja dla Linux';
     var exe = (rel.assets || []).find(function (a) { return /Instalator\.exe$/i.test(a.name); });
     var deb = (rel.assets || []).find(function (a) { return /_amd64\.deb$/i.test(a.name); });
     function podepnij(selektor, plik) {
@@ -585,8 +585,8 @@ fetch('https://api.github.com/repos/patryktafel/nazuna-updates/releases/latest',
     podepnij('[data-pobierz-windows]', exe);
     podepnij('[data-pobierz-linux]', deb);
     // przyciski ogolne ("Pobierz") prowadza do paczki dla systemu odwiedzajacego
-    var naLinuksie = /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
-    podepnij('[data-pobierz]', naLinuksie ? (deb || exe) : exe);
+    var naLinux = /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
+    podepnij('[data-pobierz]', naLinux ? (deb || exe) : exe);
   })
   .catch(function () {});
 
