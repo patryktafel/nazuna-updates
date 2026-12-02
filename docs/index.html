@@ -158,6 +158,11 @@ h1 em, h2 em { font-style: italic; color: var(--akcent); transition: color .6s; 
 .lead { max-width: 660px; margin: 0 auto 26px; color: var(--tekst-2); font-size: 19px; min-height: 3.3em; }
 .cta { display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 28px; }
 .cta small { color: var(--tekst-3); font-size: 14px; flex-basis: 100%; text-align: center; }
+.linux-akt { flex-basis: 100%; width: 100%; min-width: 0; max-width: 760px; box-sizing: border-box; margin: 6px auto 0; color: var(--tekst-3); font-size: 14px; text-align: left; }
+.linux-akt summary { cursor: pointer; text-align: center; color: var(--tekst-2); font-weight: 700; }
+.linux-akt p { margin: 12px 0 6px; }
+.linux-akt pre { margin: 0; max-width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; background: var(--szklo); box-shadow: inset 0 0 0 1px var(--obwodka); overflow-x: auto; }
+.linux-akt code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--tekst); }
 .przycisk.drugi { background: var(--szklo); color: var(--tekst); box-shadow: inset 0 0 0 1px var(--obwodka); backdrop-filter: blur(14px); }
 .jp { font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; }
 
@@ -307,6 +312,16 @@ footer .zrodla b { color: var(--tekst); }
       </a>
       <small>Darmowa · bez konta · Windows 10 i 11</small>
       <small>Linux, 64 bity (x86-64): paczka .deb oraz paczka pacman dla Arch Linux</small>
+      <details class="linux-akt">
+        <summary>Aktualizacje w systemie Linux</summary>
+        <p>Paczka .deb sama dodaje repozytorium Nazuny. Nowe wersje przychodzą potem razem z aktualizacją systemu:</p>
+        <pre><code>sudo apt update &amp;&amp; sudo apt upgrade</code></pre>
+        <p>W Arch Linux repozytorium dodaje się jednorazowo:</p>
+        <pre><code>curl -fsSL https://github.com/patryktafel/nazuna-updates/releases/download/linux-repo/nazuna.asc | sudo pacman-key --add -
+sudo pacman-key --lsign-key 7125C0E813CDAD5C63E4DCADCB739AB66AD2FA65
+printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/releases/download/linux-repo\n' | sudo tee -a /etc/pacman.conf</code></pre>
+        <p>Od tej chwili Nazunę aktualizuje polecenie <code>sudo pacman -Syu</code>.</p>
+      </details>
     </div>
     <div class="okno"><img data-widok="nowa-karta" src="img/mgla-nowa-karta.jpg" alt="Nowa karta w Nazunie" width="1600" height="1000"></div>
   </div>
