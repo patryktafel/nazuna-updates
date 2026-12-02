@@ -301,8 +301,12 @@ footer .zrodla b { color: var(--tekst); }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
         Pobierz dla Linux (.deb)
       </a>
+      <a class="przycisk drugi" data-pobierz-arch href="https://github.com/patryktafel/nazuna-updates/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+        Pobierz dla Arch Linux
+      </a>
       <small>Darmowa · bez konta · Windows 10 i 11</small>
-      <small>Linux: paczka .deb, 64 bity (x86-64), dla systemów Ubuntu, Debian, Linux Mint i pochodnych. Fedora, openSUSE i Arch: na razie bez paczki</small>
+      <small>Linux, 64 bity (x86-64): paczka .deb dla systemów Ubuntu, Debian, Linux Mint i pochodnych, paczka pacman dla Arch Linux, Manjaro i EndeavourOS. Fedora i openSUSE: na razie bez paczki</small>
     </div>
     <div class="okno"><img data-widok="nowa-karta" src="img/mgla-nowa-karta.jpg" alt="Nowa karta w Nazunie" width="1600" height="1000"></div>
   </div>
@@ -585,6 +589,7 @@ fetch('https://api.github.com/repos/patryktafel/nazuna-updates/releases/latest',
     }
     podepnij('[data-pobierz-windows]', exe);
     podepnij('[data-pobierz-linux]', deb);
+    podepnij('[data-pobierz-arch]', (rel.assets || []).find(function (a) { return /-x86_64\.pkg\.tar\.(xz|zst)$/i.test(a.name); }));
     // przyciski ogolne ("Pobierz") prowadza do paczki dla systemu odwiedzajacego
     var naLinux = /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
     podepnij('[data-pobierz]', naLinux ? (deb || exe) : exe);
