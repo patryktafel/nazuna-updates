@@ -266,7 +266,7 @@ footer .zrodla b { color: var(--tekst); }
       <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="27" rx="14" ry="21" style="fill:var(--platek-1)"/><ellipse cx="73" cy="50" rx="21" ry="14" style="fill:var(--platek-2)"/><ellipse cx="50" cy="73" rx="14" ry="21" style="fill:var(--platek-1)"/><ellipse cx="27" cy="50" rx="21" ry="14" style="fill:var(--platek-2)"/><circle cx="50" cy="50" r="9" style="fill:var(--srodek)"/></svg>
       nazuna
     </a>
-    <a class="przycisk maly" data-pobierz href="https://github.com/patryktafel/nazuna-updates/releases/latest">Pobierz</a>
+    <a class="przycisk maly" href="#pobierz">Pobierz</a>
   </header>
 
   <div class="hero">
@@ -292,21 +292,21 @@ footer .zrodla b { color: var(--tekst); }
       <button class="styl" data-styl="satoyama-noc" aria-pressed="false"><span class="kropka k-satoyama-noc"></span>Satoyama noc</button>
       <button class="styl" data-styl="klasyczny" aria-pressed="false"><span class="kropka k-klasyczny"></span>Klasyczny</button>
     </div>
-    <div class="cta">
+    <div class="cta" id="pobierz">
       <a class="przycisk" data-pobierz-windows href="https://github.com/patryktafel/nazuna-updates/releases/latest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
         Pobierz dla Windows
       </a>
-      <a class="przycisk drugi" data-pobierz-linux href="https://github.com/patryktafel/nazuna-updates/releases/latest">
+      <a class="przycisk" data-pobierz-linux href="https://github.com/patryktafel/nazuna-updates/releases/latest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
         Pobierz dla Linux (.deb)
       </a>
-      <a class="przycisk drugi" data-pobierz-arch href="https://github.com/patryktafel/nazuna-updates/releases/latest">
+      <a class="przycisk" data-pobierz-arch href="https://github.com/patryktafel/nazuna-updates/releases/latest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
         Pobierz dla Arch Linux
       </a>
       <small>Darmowa · bez konta · Windows 10 i 11</small>
-      <small>Linux, 64 bity (x86-64): paczka .deb dla systemów Ubuntu, Debian, Linux Mint i pochodnych, paczka pacman dla Arch Linux, Manjaro i EndeavourOS</small>
+      <small>Linux, 64 bity (x86-64): paczka .deb oraz paczka pacman dla Arch Linux</small>
     </div>
     <div class="okno"><img data-widok="nowa-karta" src="img/mgla-nowa-karta.jpg" alt="Nowa karta w Nazunie" width="1600" height="1000"></div>
   </div>
@@ -516,7 +516,7 @@ footer .zrodla b { color: var(--tekst); }
   <div class="koniec pojaw">
     <h2>Gotowa, <em>kiedy Ty jesteś</em></h2>
     <p class="lead">Bloker reklam, osobne ciasteczka dla każdej strony i ostrzeżenia przed wirusami i wyłudzaniem haseł działają od pierwszej minuty. Bez AI, bez zakładania konta.</p>
-    <a class="przycisk" data-pobierz href="https://github.com/patryktafel/nazuna-updates/releases/latest">
+    <a class="przycisk" href="#pobierz">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
       Pobierz Nazunę
     </a>
@@ -566,6 +566,15 @@ function ustawStyl(styl, przewin) {
 document.querySelectorAll('.styl').forEach(function (b) { b.addEventListener('click', function () { ustawStyl(b.dataset.styl); }); });
 document.querySelectorAll('.wyglad').forEach(function (b) { b.addEventListener('click', function () { ustawStyl(b.dataset.styl, true); }); });
 (function () {
+  // Przyciski "Pobierz" poza glowna sekcja przewijaja do przyciskow pobierania.
+  // Bez zmiany adresu: czesc po znaku # przechowuje wybrany wyglad strony.
+  document.querySelectorAll('a[href="#pobierz"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var cel = document.getElementById('pobierz');
+      if (cel) cel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
   var z = location.hash.slice(1);
   if (!STYLE[z]) { try { z = localStorage.getItem('nazuna-styl'); } catch (e) { z = null; } }
   ustawStyl(STYLE[z] ? z : 'mgla');
