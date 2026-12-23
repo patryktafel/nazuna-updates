@@ -7,7 +7,14 @@
 <meta name="description" content="Nazuna: szybka i prywatna przeglądarka dla Windows i Linux w pięciu wyglądach - Lawendowa mgła, Washi (japoński ogród sakury), Engawa (ogród widziany z werandy), Satoyama (wioska pod górą Fuji) i Klasyczny.">
 <meta property="og:title" content="Nazuna - przeglądarka w pięciu wyglądach">
 <meta property="og:description" content="Lawendowa mgła, Washi, Engawa, Satoyama, Klasyczny. Bloker reklam, osobne ciasteczka dla każdej strony, bez konta i bez AI.">
-<meta property="og:image" content="img/washi-noc-nowa-karta.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://patryktafel.github.io/nazuna-updates/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:image" content="https://patryktafel.github.io/nazuna-updates/img/washi-noc-nowa-karta.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1000">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://patryktafel.github.io/nazuna-updates/">
 <link rel="icon" href="img/ikona.png">
 <style>
 @font-face { font-family: 'Nunito'; src: url(fonts/Nunito-latin.woff2) format('woff2'); font-weight: 200 1000; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
@@ -150,7 +157,7 @@ header.gora { display: flex; align-items: center; justify-content: space-between
 h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; letter-spacing: -.5px; line-height: 1.12; margin: 0; }
 h1 { font-size: clamp(38px, 6.4vw, 72px); margin: 18px 0 16px; }
 h1 em, h2 em { font-style: italic; color: var(--akcent); transition: color .6s; }
-/* Mgla: fiolet na fiolecie mial za maly kontrast (uwaga kuzyna) - jasniejszy tytul i lekka poswiata */
+/* Mgla: fiolet na fiolecie mial za maly kontrast - jasniejszy tytul i lekka poswiata */
 :root[data-styl="mgla"] h1 { color: #ffffff; text-shadow: 0 2px 24px rgba(10, 6, 30, .55); }
 :root[data-styl="mgla"] h1 em { color: #e4dcff; text-shadow: 0 0 28px rgba(169, 150, 255, .55), 0 2px 18px rgba(10, 6, 30, .6); }
 :root[data-styl="mgla"] h2 em { color: #d9cfff; }
@@ -179,7 +186,7 @@ h2 { font-size: clamp(30px, 4.2vw, 46px); margin: 10px 0 14px; }
 .naglowek p { color: var(--tekst-2); margin: 0; }
 .nr { color: var(--akcent-2); font-weight: 800; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; }
 
-/* cztery wyglady - karty */
+/* wyglady - karty */
 .wyglady { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .wyglad { border: 0; padding: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; background: var(--szklo); border-radius: 18px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--obwodka); transition: transform .25s var(--ease), box-shadow .25s; }
 .wyglad:hover { transform: translateY(-4px); }
@@ -261,6 +268,7 @@ footer .zrodla b { color: var(--tekst); }
   .pojaw { opacity: 1; transform: none; }
 }
 </style>
+<noscript><style>.pojaw { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 <div class="mgla" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -377,7 +385,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
         <p>Engawa to drewniana weranda japońskiego domu. Na nowej karcie widać z niej cały ogród, a zegar, wyszukiwarka i ulubione strony leżą na matowym szkle. Pora zmienia się sama razem z przyciskiem słońca i księżyca albo na stałe w ustawieniach.</p>
         <ul class="lista">
           <li>Staw z karpiami koi, czerwony klon i kamienna latarnia</li>
-          <li>Lampion z napisem <span class="jp">ナズナ</span>, czyli "Nazuna"</li>
+          <li>Lampion z napisem <span class="jp" lang="ja">ナズナ</span>, czyli "Nazuna"</li>
           <li>Za dnia kremowy pasek i jasne drewno, nocą granatowa czerń, księżyc i świetliki</li>
           <li>Okno prywatne zostaje proste i turkusowe, żeby od razu było widać różnicę</li>
         </ul>
@@ -401,9 +409,9 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
         <h2>Japoński ogród <em>za dnia i nocą</em></h2>
         <p>Za dnia kremowy papier z pastelową sakurą, nocą głęboka czerń i świecące różowe drzewo. Pora zmienia się sama razem z przyciskiem słońca i księżyca albo na stałe w ustawieniach.</p>
         <ul class="lista">
-          <li>Logo Nazuny z pieczęcią <span class="jp">薺</span>, tak po japońsku pisze się "nazuna"</li>
-          <li>Dawna japońska nazwa miesiąca, np. <span class="jp">霜月</span> · shimotsuki, miesiąc szronu</li>
-          <li>Powitanie po japońsku według pory dnia: <span class="jp">こんばんは</span> · konbanwa</li>
+          <li>Logo Nazuny z pieczęcią <span class="jp" lang="ja">薺</span>, tak po japońsku pisze się "nazuna"</li>
+          <li>Dawna japońska nazwa miesiąca, np. <span class="jp" lang="ja">霜月</span> · shimotsuki, miesiąc szronu</li>
+          <li>Powitanie po japońsku według pory dnia: <span class="jp" lang="ja">こんばんは</span> · konbanwa</li>
           <li>Okno prywatne zostaje turkusowe, żeby od razu było widać różnicę</li>
         </ul>
       </div>
@@ -439,7 +447,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
       <div class="cecha">
         <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></div>
         <h3>Słońce i księżyc</h3>
-        <p>Jeden przycisk na pasku przełącza strony między jasnym a ciemnym. W Washi zmienia też porę dnia.</p>
+        <p>Jeden przycisk na pasku przełącza strony między jasnym a ciemnym. W Washi, Engawie i Satoyamie zmienia też porę dnia.</p>
       </div>
     </div>
   </section>
@@ -468,7 +476,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
         <p>Na powitanie Nazuna pyta o wygląd, pomaga zabrać zakładki z poprzedniej przeglądarki i pokazuje, jak Cię chroni. Wszystko da się później zmienić w ustawieniach.</p>
         <ul class="lista">
           <li>Lawendowa mgła, Washi, Engawa, Satoyama albo Klasyczny, z prawdziwym podglądem</li>
-          <li>Zakładki z Chrome, Edge, Brave, Opery i Firefoksa jednym kliknięciem</li>
+          <li>Zakładki z Chrome, Edge, Brave, Vivaldi, Opery i Firefoksa jednym kliknięciem</li>
           <li>Ekran powitalny można przywołać z menu</li>
         </ul>
       </div>
@@ -615,9 +623,6 @@ fetch('https://api.github.com/repos/patryktafel/nazuna-updates/releases/latest',
     podepnij('[data-pobierz-windows]', exe);
     podepnij('[data-pobierz-linux]', deb);
     podepnij('[data-pobierz-arch]', (rel.assets || []).find(function (a) { return /-x86_64\.pkg\.tar\.(xz|zst)$/i.test(a.name); }));
-    // przyciski ogolne ("Pobierz") prowadza do paczki dla systemu odwiedzajacego
-    var naLinux = /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
-    podepnij('[data-pobierz]', naLinux ? (deb || exe) : exe);
   })
   .catch(function () {});
 
@@ -630,7 +635,7 @@ document.querySelectorAll('.zakladki').forEach(function (lista) {
     obrazy.forEach(function (img, i) { img.classList.toggle('widoczne', i === Number(b.dataset.img)); });
   });
 });
-// suwaki dzien / noc (Engawa, Washi)
+// suwaki dzien / noc (Satoyama, Engawa, Washi)
 document.querySelectorAll('.porownanie').forEach(function (por) {
   por.querySelector('input').addEventListener('input', function (e) { por.style.setProperty('--x', e.target.value + '%'); });
 });
