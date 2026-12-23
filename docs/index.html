@@ -302,8 +302,8 @@ footer .zrodla b { color: var(--tekst); }
     <a class="etykieta" id="wersja" href="https://github.com/patryktafel/nazuna/blob/main/CHANGELOG.txt">Lista zmian</a>
     <h1>Nazuna w <em id="tytulStylu">Lawendowej mgle.</em></h1>
     <p class="lead" id="opisStylu">Miękkie plamy koloru, pasek jak matowe szkło i nowa karta, na którą chce się patrzeć.</p>
-    <div class="przymiarka">Przymierz wygląd</div>
-    <div class="style" role="group" aria-label="Wybierz wygląd strony i zdjęć">
+    <div class="przymiarka">Przymiarka wyglądu</div>
+    <div class="style" role="group" aria-label="Wygląd strony i zdjęć">
       <button class="styl" data-styl="mgla" aria-pressed="true"><span class="kropka k-mgla"></span>Lawendowa mgła</button>
       <button class="styl" data-styl="washi" aria-pressed="false"><span class="kropka k-washi"></span>Washi dzień</button>
       <button class="styl" data-styl="washi-noc" aria-pressed="false"><span class="kropka k-washi-noc"></span>Washi noc</button>
@@ -350,8 +350,8 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
   <section class="pojaw">
     <div class="naglowek srodek">
       <span class="nr">Pięć wyglądów</span>
-      <h2>Wybierz, w czym <em>Ci dobrze</em></h2>
-      <p>Każdy wygląd zmienia całą przeglądarkę: pasek, nową kartę, ustawienia i wszystkie strony Nazuny. Kliknij, żeby przymierzyć.</p>
+      <h2>Jedna przeglądarka, <em>pięć nastrojów</em></h2>
+      <p>Każdy wygląd zmienia całą przeglądarkę: pasek, nową kartę, ustawienia i wszystkie strony Nazuny. Kliknięcie karty przebiera tę stronę w wybrany wygląd.</p>
     </div>
     <div class="wyglady">
       <button class="wyglad" data-styl="mgla" aria-pressed="true"><img src="img/mgla-nowa-karta-m.jpg" srcset="img/mgla-nowa-karta-m.jpg 640w, img/mgla-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Lawendowa mgła</b><span>Miękkie fioletowe plamy i szklany pasek</span></button>
@@ -439,7 +439,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
           <img src="img/satoyama-nowa-karta.jpg" alt="Satoyama dzień" width="1600" height="1000" loading="lazy">
           <div class="po"><img src="img/satoyama-noc-nowa-karta.jpg" alt="Satoyama noc" width="1600" height="1000" loading="lazy"></div>
           <div class="suwak"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Przesuń, żeby porównać Satoyamę za dnia i nocą">
+          <input type="range" min="0" max="100" value="50" aria-label="Porównanie Satoyamy za dnia i nocą">
         </div>
         <div class="podpisy"><span>Dzień</span><span>Noc</span></div>
       </div>
@@ -464,7 +464,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
           <img src="img/engawa-nowa-karta.jpg" alt="Engawa dzień" width="1600" height="1000" loading="lazy">
           <div class="po"><img src="img/engawa-noc-nowa-karta.jpg" alt="Engawa noc" width="1600" height="1000" loading="lazy"></div>
           <div class="suwak"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Przesuń, żeby porównać Engawę za dnia i nocą">
+          <input type="range" min="0" max="100" value="50" aria-label="Porównanie Engawy za dnia i nocą">
         </div>
         <div class="podpisy"><span>Dzień</span><span>Noc</span></div>
       </div>
@@ -489,7 +489,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
           <img src="img/washi-nowa-karta.jpg" alt="Washi dzień" width="1600" height="1000" loading="lazy">
           <div class="po"><img src="img/washi-noc-nowa-karta.jpg" alt="Washi noc" width="1600" height="1000" loading="lazy"></div>
           <div class="suwak"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Przesuń, żeby porównać Washi za dnia i nocą">
+          <input type="range" min="0" max="100" value="50" aria-label="Porównanie Washi za dnia i nocą">
         </div>
         <div class="podpisy"><span>Dzień</span><span>Noc</span></div>
       </div>
@@ -500,7 +500,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
     <div class="naglowek srodek">
       <span class="nr">Nowa karta</span>
       <h2>Spokojny start <em>każdej karty</em></h2>
-      <p>Zamiast pustej strony: zegar, powitanie dopasowane do pory dnia i Twoje ulubione strony pod ręką.</p>
+      <p>Zamiast pustej strony: zegar, powitanie dopasowane do pory dnia i ulubione strony pod ręką.</p>
     </div>
     <div class="cechy">
       <div class="cecha">
@@ -511,7 +511,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
       <div class="cecha">
         <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/></svg></div>
         <h3>Licznik ochrony</h3>
-        <p>Widzisz, ile reklam i elementów śledzących Nazuna zatrzymała dzisiaj. Liczy tylko liczbę, nie zapisuje adresów.</p>
+        <p>Pokazuje, ile reklam i elementów śledzących Nazuna zatrzymała dzisiaj. Liczy tylko liczbę, nie zapisuje adresów.</p>
       </div>
       <div class="cecha">
         <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></div>
@@ -542,7 +542,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
       <div class="tekst">
         <span class="nr">Pierwsze uruchomienie</span>
         <h2>Kilka kroków <em>i gotowe</em></h2>
-        <p>Na powitanie Nazuna pyta o wygląd, pomaga zabrać zakładki z poprzedniej przeglądarki i pokazuje, jak Cię chroni. Wszystko da się później zmienić w ustawieniach.</p>
+        <p>Na powitanie Nazuna pyta o wygląd, pomaga zabrać zakładki z poprzedniej przeglądarki i pokazuje, jak chroni prywatność. Wszystko da się później zmienić w ustawieniach.</p>
         <ul class="lista">
           <li>Lawendowa mgła, Washi, Engawa, Satoyama albo Klasyczny, z prawdziwym podglądem</li>
           <li>Zakładki z Chrome, Edge, Brave, Vivaldi, Opery i Firefoksa jednym kliknięciem</li>
@@ -557,7 +557,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
     <div class="naglowek">
       <span class="nr">Lawendowa mgła</span>
       <h2>Trzy kolory <em>mgły</em></h2>
-      <p>W Lawendowej mgle wybierzesz zestaw kolorów tła. Zmiana działa od razu, w całej przeglądarce.</p>
+      <p>Lawendowa mgła ma trzy zestawy kolorów tła. Zmiana działa od razu, w całej przeglądarce.</p>
     </div>
     <div class="zakladki" role="tablist" aria-label="Kolory tła mgły" data-grupa="tlo">
       <button class="zakladka" role="tab" aria-selected="true" data-img="0"><span class="kropka" style="background:linear-gradient(135deg,#5b47c9,#d977b6)"></span>Lawenda</button>
@@ -576,7 +576,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
       <div class="tekst">
         <span class="nr">Okno prywatne</span>
         <h2>Noc i <em>turkus</em></h2>
-        <p>Okno prywatne ma własny charakter w każdym wyglądzie, więc od razu wiesz, gdzie jesteś.</p>
+        <p>Okno prywatne ma własny charakter w każdym wyglądzie, więc od razu widać, które okno jest prywatne.</p>
         <ul class="lista">
           <li>Po zamknięciu nie zostaje historia ani ciasteczka</li>
           <li>Pobrane pliki nie trafiają na listę</li>
@@ -591,7 +591,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
     <div class="naglowek">
       <span class="nr">Wszędzie</span>
       <h2>Każdy wygląd <em>w każdym zakątku</em></h2>
-      <p>Ustawienia, historia, tryb czytania i ekran powitalny w różnych wyglądach. Kliknij, żeby powiększyć.</p>
+      <p>Ustawienia, historia, tryb czytania i ekran powitalny w różnych wyglądach. Kliknięcie powiększa zdjęcie.</p>
     </div>
     <div class="galeria">
       <a class="zdj" href="img/mgla-ustawienia.jpg"><div class="okno"><img src="img/mgla-ustawienia-m.jpg" srcset="img/mgla-ustawienia-m.jpg 640w, img/mgla-ustawienia.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Ustawienia w Lawendowej mgle" width="640" height="400" loading="lazy"></div><span>Mgła · ustawienia</span></a>
@@ -606,8 +606,8 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
   </section>
 
   <div class="koniec pojaw">
-    <h2>Gotowa, <em>kiedy Ty jesteś</em></h2>
-    <p class="lead">Bloker reklam, osobne ciasteczka dla każdej strony i ostrzeżenia przed wirusami i wyłudzaniem haseł działają od pierwszej minuty. Bez AI, bez zakładania konta.</p>
+    <h2>Gotowa <em>od pierwszej minuty</em></h2>
+    <p class="lead">Bloker reklam, osobne ciasteczka dla każdej strony i ostrzeżenia przed wirusami i wyłudzaniem haseł działają bez żadnego ustawiania. Bez AI, bez zakładania konta.</p>
     <a class="przycisk" href="#pobierz">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
       Pobierz Nazunę
