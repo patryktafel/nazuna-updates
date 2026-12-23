@@ -35,11 +35,11 @@
 }
 :root[data-styl="washi"] {
   --bg: #f4eee2; --bg-2: #fffdf8; --szklo: rgba(255, 253, 248, 0.78); --obwodka: rgba(38, 34, 29, 0.11);
-  --tekst: #26221d; --tekst-2: #4f463c; --tekst-3: #7d7262;
+  --tekst: #26221d; --tekst-2: #4f463c; --tekst-3: #685f51;
   --akcent: #b9506f; --akcent-2: #d97a96; --na-akcencie: #fffdf8; --cien-akcentu: rgba(185, 80, 111, .28);
   --plama-1: #f3c1cf; --plama-2: #ead9bd; --plama-3: #f6d5de; --plamy: .55;
   --platek-1: #eaa2b6; --platek-2: #d97a96; --srodek: #fffdf8;
-  --gora: #fffaf1;
+  --gora: #fffaf1; --akcent-t: #853a50; --nr: #853a50; --turkus: #0a6964;
   color-scheme: light;
 }
 :root[data-styl="washi-noc"] {
@@ -53,11 +53,11 @@
 }
 :root[data-styl="engawa"] {
   --bg: #f1e8d8; --bg-2: #fffdf8; --szklo: rgba(255, 252, 245, 0.78); --obwodka: rgba(60, 40, 20, 0.12);
-  --tekst: #26221d; --tekst-2: #4f463c; --tekst-3: #7d7262;
+  --tekst: #26221d; --tekst-2: #4f463c; --tekst-3: #655c4f;
   --akcent: #a5571f; --akcent-2: #c9763a; --na-akcencie: #fffdf8; --cien-akcentu: rgba(165, 87, 31, .28);
   --plama-1: #bfdff0; --plama-2: #e9c9a0; --plama-3: #cfe3b8; --plamy: .55;
   --platek-1: #e8a070; --platek-2: #c9763a; --srodek: #fffdf8;
-  --gora: #fffaf1;
+  --gora: #fffaf1; --akcent-t: #7d4218; --nr: #7d4218; --turkus: #0a6964;
   color-scheme: light;
 }
 :root[data-styl="engawa-noc"] {
@@ -71,11 +71,11 @@
 }
 :root[data-styl="satoyama"] {
   --bg: #eef3ee; --bg-2: #ffffff; --szklo: rgba(255, 255, 255, 0.78); --obwodka: rgba(40, 50, 60, 0.12);
-  --tekst: #1f2430; --tekst-2: #414a58; --tekst-3: #6f7886;
+  --tekst: #1f2430; --tekst-2: #414a58; --tekst-3: #5a616d;
   --akcent: #c8452f; --akcent-2: #e0664e; --na-akcencie: #ffffff; --cien-akcentu: rgba(200, 69, 47, .28);
   --plama-1: #bfe0f2; --plama-2: #c6dd86; --plama-3: #f6ecd2; --plamy: .6;
   --platek-1: #e8836e; --platek-2: #c8452f; --srodek: #ffffff;
-  --gora: #dcecf6;
+  --gora: #dcecf6; --akcent-t: #943323; --nr: #943323; --turkus: #0a6964;
   color-scheme: light;
 }
 :root[data-styl="satoyama-noc"] {
@@ -90,13 +90,15 @@
 :root[data-styl="klasyczny"] {
   --bg: #0e0f13; --bg-2: #16171c; --szklo: rgba(28, 30, 38, 0.72); --obwodka: rgba(255, 255, 255, 0.08);
   --tekst: #eceef4; --tekst-2: #c3c7d2; --tekst-3: #8b90a0;
-  --akcent: #8b7cff; --akcent-2: #a99cff; --na-akcencie: #ffffff; --cien-akcentu: rgba(139, 124, 255, .35);
+  --akcent: #8b7cff; --akcent-2: #a99cff; --na-akcencie: #14131f; --cien-akcentu: rgba(139, 124, 255, .35);
   --plama-1: #2b2f48; --plama-2: #1f2233; --plama-3: #26304a; --plamy: .5;
   --platek-1: #d6ccff; --platek-2: #b3a3ff; --srodek: #ffffff;
   --gora: #1a1c24;
   color-scheme: dark;
 }
-:root { --ease: cubic-bezier(.2, .8, .2, 1); --turkus: #8fe6e1; }
+/* --akcent-t: akcent dla drobnego tekstu, --nr: etykiety sekcji. W jasnych wygladach ciemniejsze,
+   zeby tekst byl czytelny takze na kolorowych plamach tla. */
+:root { --ease: cubic-bezier(.2, .8, .2, 1); --turkus: #8fe6e1; --akcent-t: var(--akcent); --nr: var(--akcent-2); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -106,7 +108,7 @@ body {
   transition: background-color .6s var(--ease), color .6s var(--ease);
 }
 img { max-width: 100%; display: block; }
-a { color: var(--akcent); }
+a { color: var(--akcent-t); }
 
 .mgla { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: radial-gradient(1100px 640px at 50% -8%, var(--gora), var(--bg) 70%); transition: background .6s var(--ease); }
 .mgla i { position: absolute; border-radius: 50%; filter: blur(110px); opacity: var(--plamy); animation: dryf 26s ease-in-out infinite alternate; transition: background-color .8s var(--ease), opacity .8s; }
@@ -128,10 +130,10 @@ header.gora { display: flex; align-items: center; justify-content: space-between
 .przycisk:hover { transform: translateY(-2px); }
 .przycisk.maly { padding: 9px 18px; font-size: 14.5px; box-shadow: none; }
 .przycisk svg { width: 18px; height: 18px; }
-.przycisk:focus-visible, .zakladka:focus-visible, .zdj:focus-visible, .styl:focus-visible, .wyglad:focus-visible { outline: 2px solid var(--akcent); outline-offset: 3px; }
+.przycisk:focus-visible, .zakladka:focus-visible, .zdj:focus-visible, .styl:focus-visible, .wyglad:focus-visible, .etykieta:focus-visible, .porownanie:focus-within { outline: 2px solid var(--akcent); outline-offset: 3px; }
 
 /* przelacznik wygladu */
-.style { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px; border-radius: 999px; background: var(--szklo); box-shadow: inset 0 0 0 1px var(--obwodka); backdrop-filter: blur(14px); }
+.style { display: inline-grid; grid-template-columns: repeat(4, auto); gap: 6px; padding: 6px; border-radius: 28px; background: var(--szklo); box-shadow: inset 0 0 0 1px var(--obwodka); backdrop-filter: blur(14px); }
 .styl { border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 999px; background: transparent; color: var(--tekst-2); font: 700 15px 'Nunito', sans-serif; transition: background .25s, color .25s; }
 .styl:hover { color: var(--tekst); }
 .styl[aria-pressed="true"] { background: var(--akcent); color: var(--na-akcencie); }
@@ -153,7 +155,7 @@ header.gora { display: flex; align-items: center; justify-content: space-between
 .kwiat .p2 { animation-delay: .12s; } .kwiat .p3 { animation-delay: .24s; } .kwiat .p4 { animation-delay: .36s; } .kwiat .sr { animation-delay: .5s; }
 .kwiat .po { fill: var(--akcent-2); opacity: .12; }
 @keyframes rozkwit { from { transform: scale(0); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } to { transform: scale(1); } }
-.etykieta { display: inline-block; padding: 4px 14px; border-radius: 999px; background: color-mix(in srgb, var(--akcent) 14%, transparent); color: var(--akcent); font-weight: 700; font-size: 14px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--akcent) 28%, transparent); }
+.etykieta { display: inline-block; padding: 4px 14px; border-radius: 999px; background: color-mix(in srgb, var(--akcent) 14%, transparent); color: var(--akcent-t); font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--akcent) 28%, transparent); }
 h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; letter-spacing: -.5px; line-height: 1.12; margin: 0; }
 h1 { font-size: clamp(38px, 6.4vw, 72px); margin: 18px 0 16px; }
 h1 em, h2 em { font-style: italic; color: var(--akcent); transition: color .6s; }
@@ -165,11 +167,12 @@ h1 em, h2 em { font-style: italic; color: var(--akcent); transition: color .6s; 
 .lead { max-width: 660px; margin: 0 auto 26px; color: var(--tekst-2); font-size: 19px; min-height: 3.3em; }
 .cta { display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 28px; }
 .cta small { color: var(--tekst-3); font-size: 14px; flex-basis: 100%; text-align: center; }
-.linux-akt { flex-basis: 100%; width: 100%; min-width: 0; max-width: 760px; box-sizing: border-box; margin: 6px auto 0; color: var(--tekst-3); font-size: 14px; text-align: left; }
-.linux-akt summary { cursor: pointer; text-align: center; color: var(--tekst-2); font-weight: 700; }
-.linux-akt p { margin: 12px 0 6px; }
-.linux-akt pre { margin: 0; max-width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; background: var(--szklo); box-shadow: inset 0 0 0 1px var(--obwodka); overflow-x: auto; }
-.linux-akt code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--tekst); }
+.rozwin { flex-basis: 100%; width: 100%; min-width: 0; max-width: 760px; box-sizing: border-box; margin: 6px auto 0; color: var(--tekst-3); font-size: 14px; text-align: left; }
+.rozwin summary { cursor: pointer; text-align: center; color: var(--tekst-2); font-weight: 700; padding: 8px 0; }
+.rozwin + .rozwin { margin-top: 0; }
+.rozwin p { margin: 12px 0 6px; }
+.rozwin pre { margin: 0; max-width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; background: var(--szklo); box-shadow: inset 0 0 0 1px var(--obwodka); overflow-x: auto; }
+.rozwin code { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--tekst); }
 .przycisk.drugi { background: var(--szklo); color: var(--tekst); box-shadow: inset 0 0 0 1px var(--obwodka); backdrop-filter: blur(14px); }
 .jp { font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; }
 
@@ -184,14 +187,14 @@ section { padding: 90px 0 10px; }
 .naglowek.srodek { margin-inline: auto; text-align: center; }
 h2 { font-size: clamp(30px, 4.2vw, 46px); margin: 10px 0 14px; }
 .naglowek p { color: var(--tekst-2); margin: 0; }
-.nr { color: var(--akcent-2); font-weight: 800; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; }
+.nr { color: var(--nr); font-weight: 800; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; }
 
 /* wyglady - karty */
 .wyglady { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .wyglad { border: 0; padding: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; background: var(--szklo); border-radius: 18px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--obwodka); transition: transform .25s var(--ease), box-shadow .25s; }
 .wyglad:hover { transform: translateY(-4px); }
 .wyglad[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--akcent), 0 18px 40px -20px var(--cien-akcentu); }
-.wyglad img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.wyglad img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .wyglad b { display: block; padding: 12px 14px 2px; font-size: 16px; }
 .wyglad span { display: block; padding: 0 14px 14px; font-size: 14px; color: var(--tekst-3); line-height: 1.45; }
 
@@ -201,6 +204,7 @@ h2 { font-size: clamp(30px, 4.2vw, 46px); margin: 10px 0 14px; }
 .cecha .ik svg { width: 22px; height: 22px; }
 .cecha h3 { margin: 0 0 6px; font-size: 18px; }
 .cecha p { margin: 0; color: var(--tekst-3); font-size: 15.5px; line-height: 1.6; }
+.do-tego { max-width: 720px; margin: 26px auto 0; text-align: center; color: var(--tekst-2); }
 
 .dwie { display: grid; grid-template-columns: 1fr 1.35fr; gap: 50px; align-items: center; }
 .dwie.odwr { grid-template-columns: 1.35fr 1fr; }
@@ -230,7 +234,7 @@ h2 { font-size: clamp(30px, 4.2vw, 46px); margin: 10px 0 14px; }
 .podpisy { display: flex; justify-content: space-between; margin-top: 12px; color: var(--tekst-3); font-size: 14.5px; font-weight: 700; }
 
 .galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.zdj { padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; color: inherit; font: inherit; }
+.zdj { display: block; cursor: zoom-in; color: inherit; text-decoration: none; }
 .zdj .okno { border-radius: 12px; transition: transform .3s var(--ease); }
 .zdj:hover .okno { transform: translateY(-4px); }
 .zdj span { display: block; margin-top: 10px; font-weight: 700; color: var(--tekst-2); font-size: 15px; }
@@ -248,6 +252,9 @@ footer .zrodla b { color: var(--tekst); }
 .pojaw { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .pojaw.jest { opacity: 1; transform: none; }
 
+@media (max-width: 760px) {
+  .style { grid-template-columns: repeat(2, auto); border-radius: 24px; }
+}
 @media (max-width: 900px) {
   .wyglady { grid-template-columns: 1fr 1fr; }
   .cechy, .galeria { grid-template-columns: 1fr 1fr; }
@@ -261,7 +268,8 @@ footer .zrodla b { color: var(--tekst); }
   header.gora .przycisk { display: none; }
   .lead { font-size: 17px; }
   .okno { border-radius: 10px; }
-  .styl { padding: 8px 12px; font-size: 14px; }
+  .style { display: grid; grid-template-columns: 1fr 1fr; }
+  .styl { padding: 11px 12px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -291,7 +299,7 @@ footer .zrodla b { color: var(--tekst); }
       <ellipse class="pl p4" cx="27" cy="50" rx="21" ry="14"/>
       <circle class="sr" cx="50" cy="50" r="9"/>
     </svg>
-    <span class="etykieta" id="wersja">Nowość: wersja dla Linux</span>
+    <a class="etykieta" id="wersja" href="https://github.com/patryktafel/nazuna/blob/main/CHANGELOG.txt">Lista zmian</a>
     <h1>Nazuna w <em id="tytulStylu">Lawendowej mgle.</em></h1>
     <p class="lead" id="opisStylu">Miękkie plamy koloru, pasek jak matowe szkło i nowa karta, na którą chce się patrzeć.</p>
     <div class="przymiarka">Przymierz wygląd</div>
@@ -320,7 +328,12 @@ footer .zrodla b { color: var(--tekst); }
       </a>
       <small>Darmowa · bez konta · Windows 10 i 11</small>
       <small>Linux, 64 bity (x86-64): paczka .deb oraz paczka pacman dla Arch Linux</small>
-      <details class="linux-akt">
+      <details class="rozwin">
+        <summary>Ostrzeżenie Windows przy instalacji</summary>
+        <p>Instalator jest podpisany własnym certyfikatem Nazuny, którego Windows nie zna. Przy pierwszym uruchomieniu może się więc pojawić niebieskie okno "System Windows ochronił ten komputer". Instalację uruchamia odnośnik "Więcej informacji", a potem przycisk "Uruchom mimo to".</p>
+        <p>Dotyczy to wyłącznie instalatora pobranego z tej strony albo z wydań na GitHubie.</p>
+      </details>
+      <details class="rozwin">
         <summary>Aktualizacje w systemie Linux</summary>
         <p>Paczka .deb sama dodaje repozytorium Nazuny. Nowe wersje przychodzą potem razem z aktualizacją systemu:</p>
         <pre><code>sudo apt update &amp;&amp; sudo apt upgrade</code></pre>
@@ -341,21 +354,77 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
       <p>Każdy wygląd zmienia całą przeglądarkę: pasek, nową kartę, ustawienia i wszystkie strony Nazuny. Kliknij, żeby przymierzyć.</p>
     </div>
     <div class="wyglady">
-      <button class="wyglad" data-styl="mgla" aria-pressed="true"><img src="img/mgla-nowa-karta.jpg" alt="" loading="lazy"><b>Lawendowa mgła</b><span>Miękkie fioletowe plamy i szklany pasek</span></button>
-      <button class="wyglad" data-styl="washi" aria-pressed="false"><img src="img/washi-nowa-karta.jpg" alt="" loading="lazy"><b>Washi dzień</b><span>Kremowy papier i pastelowe drzewo sakury</span></button>
-      <button class="wyglad" data-styl="washi-noc" aria-pressed="false"><img src="img/washi-noc-nowa-karta.jpg" alt="" loading="lazy"><b>Washi noc</b><span>Głęboka czerń i świecąca sakura</span></button>
-      <button class="wyglad" data-styl="engawa" aria-pressed="false"><img src="img/engawa-nowa-karta.jpg" alt="" loading="lazy"><b>Engawa dzień</b><span>Ogród w słońcu i jasne drewno</span></button>
-      <button class="wyglad" data-styl="engawa-noc" aria-pressed="false"><img src="img/engawa-noc-nowa-karta.jpg" alt="" loading="lazy"><b>Engawa noc</b><span>Księżyc, lampion i świetliki</span></button>
-      <button class="wyglad" data-styl="satoyama" aria-pressed="false"><img src="img/satoyama-nowa-karta.jpg" alt="" loading="lazy"><b>Satoyama dzień</b><span>Wioska pod Fuji, żurawie nad polami</span></button>
-      <button class="wyglad" data-styl="satoyama-noc" aria-pressed="false"><img src="img/satoyama-noc-nowa-karta.jpg" alt="" loading="lazy"><b>Satoyama noc</b><span>Festyn, lampiony i fajerwerki</span></button>
-      <button class="wyglad" data-styl="klasyczny" aria-pressed="false"><img src="img/klasyczny-nowa-karta.jpg" alt="" loading="lazy"><b>Klasyczny</b><span>Prosty wygląd sprzed zmiany</span></button>
+      <button class="wyglad" data-styl="mgla" aria-pressed="true"><img src="img/mgla-nowa-karta-m.jpg" srcset="img/mgla-nowa-karta-m.jpg 640w, img/mgla-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Lawendowa mgła</b><span>Miękkie fioletowe plamy i szklany pasek</span></button>
+      <button class="wyglad" data-styl="washi" aria-pressed="false"><img src="img/washi-nowa-karta-m.jpg" srcset="img/washi-nowa-karta-m.jpg 640w, img/washi-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Washi dzień</b><span>Kremowy papier i pastelowe drzewo sakury</span></button>
+      <button class="wyglad" data-styl="washi-noc" aria-pressed="false"><img src="img/washi-noc-nowa-karta-m.jpg" srcset="img/washi-noc-nowa-karta-m.jpg 640w, img/washi-noc-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Washi noc</b><span>Głęboka czerń i świecąca sakura</span></button>
+      <button class="wyglad" data-styl="engawa" aria-pressed="false"><img src="img/engawa-nowa-karta-m.jpg" srcset="img/engawa-nowa-karta-m.jpg 640w, img/engawa-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Engawa dzień</b><span>Ogród w słońcu i jasne drewno</span></button>
+      <button class="wyglad" data-styl="engawa-noc" aria-pressed="false"><img src="img/engawa-noc-nowa-karta-m.jpg" srcset="img/engawa-noc-nowa-karta-m.jpg 640w, img/engawa-noc-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Engawa noc</b><span>Księżyc, lampion i świetliki</span></button>
+      <button class="wyglad" data-styl="satoyama" aria-pressed="false"><img src="img/satoyama-nowa-karta-m.jpg" srcset="img/satoyama-nowa-karta-m.jpg 640w, img/satoyama-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Satoyama dzień</b><span>Wioska pod Fuji, żurawie nad polami</span></button>
+      <button class="wyglad" data-styl="satoyama-noc" aria-pressed="false"><img src="img/satoyama-noc-nowa-karta-m.jpg" srcset="img/satoyama-noc-nowa-karta-m.jpg 640w, img/satoyama-noc-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Satoyama noc</b><span>Festyn, lampiony i fajerwerki</span></button>
+      <button class="wyglad" data-styl="klasyczny" aria-pressed="false"><img src="img/klasyczny-nowa-karta-m.jpg" srcset="img/klasyczny-nowa-karta-m.jpg 640w, img/klasyczny-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Klasyczny</b><span>Prosty i stonowany, jasny albo ciemny</span></button>
     </div>
+  </section>
+
+  <section class="pojaw">
+    <div class="naglowek srodek">
+      <span class="nr">Co potrafi</span>
+      <h2>Nie tylko <em>ładnie wygląda</em></h2>
+      <p>Pod każdym wyglądem jest ta sama, pełna przeglądarka na silniku Chromium. Bez konta i bez telemetrii.</p>
+    </div>
+    <div class="cechy">
+      <div class="cecha">
+        <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2.2 2.2L15 10.4"/></svg></div>
+        <h3>Bloker reklam i śledzenia</h3>
+        <p>Wbudowany i włączony od pierwszego uruchomienia. Do wyboru tryb Bezpieczny albo Agresywny.</p>
+      </div>
+      <div class="cecha">
+        <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5h.01M14.5 11h.01M10 14.5h.01M15 15.5h.01"/></svg></div>
+        <h3>Osobne ciasteczka dla każdej strony</h3>
+        <p>Ciasteczka zapisane przez jedną stronę nie są widoczne na innych, co utrudnia śledzenie między serwisami.</p>
+      </div>
+      <div class="cecha">
+        <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 19.5h18L12 4Z"/><path d="M12 10v4.5M12 17h.01"/></svg></div>
+        <h3>Ostrzeżenia przed groźnymi stronami</h3>
+        <p>Strony znane z wirusów i wyłudzania haseł są zatrzymywane, zanim się otworzą.</p>
+      </div>
+      <div class="cecha">
+        <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3V9Z"/></svg></div>
+        <h3>Netflix, HBO Max, Prime Video</h3>
+        <p>Serwisy z zabezpieczeniem DRM (Widevine) działają bez dodatków.</p>
+      </div>
+      <div class="cecha">
+        <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16.5 6.5l2.5 2.5M14 9l2 2"/></svg></div>
+        <h3>Menedżer haseł i klucze dostępu</h3>
+        <p>Hasła są szyfrowane i zostają na komputerze. Działają też klucze dostępu (passkeys).</p>
+      </div>
+      <div class="cecha">
+        <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/><rect x="4" y="4" width="7" height="7" rx="1.5"/><path d="M16.5 4.5v6M13.5 7.5h6"/></svg></div>
+        <h3>Rozszerzenia ze sklepu Chrome</h3>
+        <p>Dodatki z Chrome Web Store. Strona rozszerzeń podpowiada te, które działają najlepiej.</p>
+      </div>
+      <div class="cecha">
+        <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c2.7-1 5.5-.8 8 .7 2.5-1.5 5.3-1.7 8-.7V19c-2.7-1-5.5-.8-8 .7-2.5-1.5-5.3-1.7-8-.7V5.5Z"/><path d="M12 6.2v13.5"/></svg></div>
+        <h3>Tryb czytania</h3>
+        <p>Sam tekst artykułu, bez menu i reklam, z wyborem rozmiaru i kroju pisma.</p>
+      </div>
+      <div class="cecha">
+        <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="11.5" width="6.5" height="5" rx="1"/></svg></div>
+        <h3>Obraz w obrazie</h3>
+        <p>Film w osobnym okienku, które zostaje nad innymi oknami.</p>
+      </div>
+      <div class="cecha">
+        <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg></div>
+        <h3>Blokada autoodtwarzania</h3>
+        <p>Nagrania z dźwiękiem nie ruszają same. Wyjątek dla wybranej strony ustawia się jednym przyciskiem.</p>
+      </div>
+    </div>
+    <p class="do-tego">Do tego: przypinanie kart, zrzut całej strony do pliku, podgląd PDF, przenoszenie zakładek z innych przeglądarek i automatyczne aktualizacje.</p>
   </section>
 
   <section class="pojaw">
     <div class="dwie odwr">
       <div class="tekst">
-        <span class="nr">Nowość · Satoyama</span>
+        <span class="nr">Satoyama</span>
         <h2>Wioska <em>pod górą Fuji</em></h2>
         <p>Satoyama to japońska wieś u stóp gór, wśród pól ryżowych. Za dnia spokojna, wieczorem zamienia się w letni festyn. Pora zmienia się sama razem z przyciskiem słońca i księżyca albo na stałe w ustawieniach.</p>
         <ul class="lista">
@@ -410,7 +479,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
         <p>Za dnia kremowy papier z pastelową sakurą, nocą głęboka czerń i świecące różowe drzewo. Pora zmienia się sama razem z przyciskiem słońca i księżyca albo na stałe w ustawieniach.</p>
         <ul class="lista">
           <li>Logo Nazuny z pieczęcią <span class="jp" lang="ja">薺</span>, tak po japońsku pisze się "nazuna"</li>
-          <li>Dawna japońska nazwa miesiąca, np. <span class="jp" lang="ja">霜月</span> · shimotsuki, miesiąc szronu</li>
+          <li>Dawna japońska nazwa miesiąca, np. <span class="jp" lang="ja">師走</span> · shiwasu, miesiąc pędzących mnichów</li>
           <li>Powitanie po japońsku według pory dnia: <span class="jp" lang="ja">こんばんは</span> · konbanwa</li>
           <li>Okno prywatne zostaje turkusowe, żeby od razu było widać różnicę</li>
         </ul>
@@ -522,17 +591,17 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
     <div class="naglowek">
       <span class="nr">Wszędzie</span>
       <h2>Każdy wygląd <em>w każdym zakątku</em></h2>
-      <p>Ustawienia, historia i strona "O Nazunie" w różnych wyglądach. Kliknij, żeby powiększyć.</p>
+      <p>Ustawienia, historia, tryb czytania i ekran powitalny w różnych wyglądach. Kliknij, żeby powiększyć.</p>
     </div>
     <div class="galeria">
-      <button class="zdj" data-duze="img/mgla-ustawienia.jpg"><div class="okno"><img src="img/mgla-ustawienia.jpg" alt="Ustawienia w Lawendowej mgle" width="1600" height="1000" loading="lazy"></div><span>Mgła · ustawienia</span></button>
-      <button class="zdj" data-duze="img/washi-ustawienia.jpg"><div class="okno"><img src="img/washi-ustawienia.jpg" alt="Ustawienia w Washi za dnia" width="1600" height="1000" loading="lazy"></div><span>Washi dzień · ustawienia</span></button>
-      <button class="zdj" data-duze="img/washi-noc-ustawienia.jpg"><div class="okno"><img src="img/washi-noc-ustawienia.jpg" alt="Ustawienia w Washi nocą" width="1600" height="1000" loading="lazy"></div><span>Washi noc · ustawienia</span></button>
-      <button class="zdj" data-duze="img/klasyczny-ustawienia.jpg"><div class="okno"><img src="img/klasyczny-ustawienia.jpg" alt="Ustawienia w wyglądzie Klasyczny" width="1600" height="1000" loading="lazy"></div><span>Klasyczny · ustawienia</span></button>
-      <button class="zdj" data-duze="img/washi-noc-powitanie.jpg"><div class="okno"><img src="img/washi-noc-powitanie.jpg" alt="Ekran powitalny w Washi nocą" width="1600" height="1000" loading="lazy"></div><span>Washi noc · powitanie</span></button>
-      <button class="zdj" data-duze="img/historia.jpg"><div class="okno"><img src="img/historia.jpg" alt="Historia" width="1600" height="1000" loading="lazy"></div><span>Mgła · historia</span></button>
-      <button class="zdj" data-duze="img/o-nazunie.jpg"><div class="okno"><img src="img/o-nazunie.jpg" alt="O Nazunie" width="1600" height="1000" loading="lazy"></div><span>Mgła · o Nazunie</span></button>
-      <button class="zdj" data-duze="img/klasyczny-jasny.jpg"><div class="okno"><img src="img/klasyczny-jasny.jpg" alt="Klasyczny jasny" width="1600" height="1000" loading="lazy"></div><span>Klasyczny jasny</span></button>
+      <a class="zdj" href="img/mgla-ustawienia.jpg"><div class="okno"><img src="img/mgla-ustawienia-m.jpg" srcset="img/mgla-ustawienia-m.jpg 640w, img/mgla-ustawienia.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Ustawienia w Lawendowej mgle" width="640" height="400" loading="lazy"></div><span>Mgła · ustawienia</span></a>
+      <a class="zdj" href="img/washi-ustawienia.jpg"><div class="okno"><img src="img/washi-ustawienia-m.jpg" srcset="img/washi-ustawienia-m.jpg 640w, img/washi-ustawienia.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Ustawienia wyglądu w Washi za dnia" width="640" height="400" loading="lazy"></div><span>Washi dzień · wygląd</span></a>
+      <a class="zdj" href="img/engawa-noc-ustawienia.jpg"><div class="okno"><img src="img/engawa-noc-ustawienia-m.jpg" srcset="img/engawa-noc-ustawienia-m.jpg 640w, img/engawa-noc-ustawienia.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Ustawienia prywatności w Engawie nocą" width="640" height="400" loading="lazy"></div><span>Engawa noc · prywatność</span></a>
+      <a class="zdj" href="img/satoyama-ustawienia.jpg"><div class="okno"><img src="img/satoyama-ustawienia-m.jpg" srcset="img/satoyama-ustawienia-m.jpg 640w, img/satoyama-ustawienia.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Lista skrótów klawiszowych w Satoyamie za dnia" width="640" height="400" loading="lazy"></div><span>Satoyama dzień · skróty</span></a>
+      <a class="zdj" href="img/washi-noc-powitanie.jpg"><div class="okno"><img src="img/washi-noc-powitanie-m.jpg" srcset="img/washi-noc-powitanie-m.jpg 640w, img/washi-noc-powitanie.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Ekran powitalny w Washi nocą" width="640" height="400" loading="lazy"></div><span>Washi noc · powitanie</span></a>
+      <a class="zdj" href="img/historia.jpg"><div class="okno"><img src="img/historia-m.jpg" srcset="img/historia-m.jpg 640w, img/historia.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Historia w Lawendowej mgle" width="640" height="400" loading="lazy"></div><span>Mgła · historia</span></a>
+      <a class="zdj" href="img/czytnik.jpg"><div class="okno"><img src="img/czytnik-m.jpg" srcset="img/czytnik-m.jpg 640w, img/czytnik.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Artykuł w trybie czytania" width="640" height="400" loading="lazy"></div><span>Tryb czytania</span></a>
+      <a class="zdj" href="img/klasyczny-jasny.jpg"><div class="okno"><img src="img/klasyczny-jasny-m.jpg" srcset="img/klasyczny-jasny-m.jpg 640w, img/klasyczny-jasny.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Nowa karta w jasnym wyglądzie Klasyczny" width="640" height="400" loading="lazy"></div><span>Klasyczny jasny</span></a>
     </div>
   </section>
 
@@ -566,8 +635,8 @@ var STYLE = {
   'engawa':    { tytul: 'ogrodzie z werandy.', opis: 'Engawa za dnia: ogród w słońcu, staw z karpiami koi, jasne drewno i lampion z napisem Nazuna.' },
   'engawa-noc': { tytul: 'ogrodzie przy księżycu.', opis: 'Engawa nocą: księżyc nad stawem, świetliki i ciepłe światło lampionu na granatowej czerni.' },
   'satoyama':  { tytul: 'wiosce pod Fuji.', opis: 'Satoyama za dnia: tradycyjne domy wśród pól ryżowych, klucz żurawi i góra Fuji w tle.' },
-  'satoyama-noc': { tytul: 'wieczornym festynie.', opis: 'Satoyama nocą: wieża z bębnem, sznury lampionów, stragany i fajerwerki nad Fuji.' },
-  'klasyczny': { tytul: 'klasycznym wydaniu.', opis: 'Prosty wygląd sprzed zmiany, jasny albo ciemny. Dla tych, którzy wolą bez ozdobników.' }
+  'satoyama-noc': { tytul: 'blasku lampionów.', opis: 'Satoyama nocą: wieża z bębnem, sznury lampionów, stragany i fajerwerki nad Fuji.' },
+  'klasyczny': { tytul: 'klasycznym wydaniu.', opis: 'Prosty i stonowany wygląd, jasny albo ciemny. Dla tych, którzy wolą bez ozdobników.' }
 };
 function ustawStyl(styl, przewin) {
   if (!STYLE[styl]) styl = 'mgla';
@@ -610,7 +679,7 @@ fetch('https://api.github.com/repos/patryktafel/nazuna-updates/releases/latest',
   .then(function (rel) {
     if (!rel) return;
     var wersja = String(rel.tag_name || '').replace(/^v/, '');
-    if (wersja) document.getElementById('wersja').textContent = 'Wersja ' + wersja + ' · nowość: wersja dla Linux';
+    if (wersja) document.getElementById('wersja').textContent = 'Wersja ' + wersja + ' · lista zmian';
     var exe = (rel.assets || []).find(function (a) { return /Instalator\.exe$/i.test(a.name); });
     var deb = (rel.assets || []).find(function (a) { return /_amd64\.deb$/i.test(a.name); });
     function podepnij(selektor, plik) {
@@ -641,8 +710,16 @@ document.querySelectorAll('.porownanie').forEach(function (por) {
 });
 // galeria
 var dlg = document.getElementById('podglad');
-document.querySelectorAll('.zdj').forEach(function (b) {
-  b.addEventListener('click', function () { dlg.querySelector('img').src = b.dataset.duze; dlg.querySelector('img').alt = b.textContent.trim(); dlg.showModal(); });
+var waskiEkran = window.matchMedia('(max-width: 700px)');
+document.querySelectorAll('.zdj').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    // Waski ekran: zwykle otwarcie pliku, bo tam zdjecie da sie powiekszyc palcami.
+    if (waskiEkran.matches || !dlg.showModal) return;
+    e.preventDefault();
+    var img = dlg.querySelector('img');
+    img.src = a.getAttribute('href'); img.alt = a.textContent.trim();
+    dlg.showModal();
+  });
 });
 dlg.addEventListener('click', function () { dlg.close(); });
 // pojawianie sie sekcji
