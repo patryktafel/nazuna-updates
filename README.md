@@ -8,7 +8,7 @@ Przeglądarka internetowa dla Windows i Linux na silniku Chromium, stawiająca n
 ## Dlaczego Nazuna
 
 - **Prywatność jako ustawienie domyślne.** Wbudowany bloker reklam i skryptów śledzących, osobne ciasteczka dla każdej strony, zaburzanie odcisku przeglądarki (canvas, WebGL, audio), DNS przez HTTPS, ochrona WebRTC oraz ostrzeżenia przed stronami z wirusami i wyłudzaniem haseł. Wszystko działa od pierwszego uruchomienia.
-- **Pięć wyglądów.** Lawendowa mgła, Washi, Engawa, Satoyama i Klasyczny.
+- **Sześć wyglądów.** Lawendowa mgła, Washi, Engawa, Satoyama, Ginsekai i Klasyczny.
 - **Szybka i lekka.** Karty w tle same usypiają i nie zajmują pamięci.
 - **Bez zbędnego balastu.** Bez telemetrii, bez konta i bez chmury. Dane zostają na dysku komputera.
 - **Zgodna z Chromium.** Rozszerzenia ze sklepu Chrome i serwisy z DRM (Netflix, HBO Max, Prime Video).

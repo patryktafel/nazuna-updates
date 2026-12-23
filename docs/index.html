@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nazuna - przeglądarka</title>
-<meta name="description" content="Nazuna: szybka i prywatna przeglądarka dla Windows i Linux w pięciu wyglądach - Lawendowa mgła, Washi (japoński ogród sakury), Engawa (ogród widziany z werandy), Satoyama (wioska pod górą Fuji) i Klasyczny.">
-<meta property="og:title" content="Nazuna - przeglądarka w pięciu wyglądach">
-<meta property="og:description" content="Lawendowa mgła, Washi, Engawa, Satoyama, Klasyczny. Bloker reklam, osobne ciasteczka dla każdej strony, bez konta i bez AI.">
+<meta name="description" content="Nazuna: szybka i prywatna przeglądarka dla Windows i Linux w sześciu wyglądach - Lawendowa mgła, Washi (japoński ogród sakury), Engawa (ogród widziany z werandy), Satoyama (wioska pod górą Fuji), Ginsekai (zimowa stacja i pociąg) i Klasyczny.">
+<meta property="og:title" content="Nazuna - przeglądarka w sześciu wyglądach">
+<meta property="og:description" content="Lawendowa mgła, Washi, Engawa, Satoyama, Ginsekai, Klasyczny. Bloker reklam, osobne ciasteczka dla każdej strony, bez konta i bez AI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://patryktafel.github.io/nazuna-updates/">
 <meta property="og:locale" content="pl_PL">
@@ -87,6 +87,24 @@
   --gora: #1d1650;
   color-scheme: dark;
 }
+:root[data-styl="ginsekai"] {
+  --bg: #eef2f7; --bg-2: #ffffff; --szklo: rgba(255, 255, 255, 0.78); --obwodka: rgba(40, 60, 100, 0.12);
+  --tekst: #1d2433; --tekst-2: #414b5e; --tekst-3: #525c70;
+  --akcent: #3d5a9e; --akcent-2: #5a78c0; --na-akcencie: #ffffff; --cien-akcentu: rgba(61, 90, 158, .28);
+  --plama-1: #c5d8f2; --plama-2: #dfe6f6; --plama-3: #bcd0ee; --plamy: .6;
+  --platek-1: #8fa8dc; --platek-2: #3d5a9e; --srodek: #ffffff;
+  --gora: #dfeaf7; --akcent-t: #34508f; --nr: #34508f; --turkus: #0a6964;
+  color-scheme: light;
+}
+:root[data-styl="ginsekai-noc"] {
+  --bg: #070b18; --bg-2: #0e1424; --szklo: rgba(14, 20, 40, 0.72); --obwodka: rgba(170, 200, 255, 0.11);
+  --tekst: #eef3ff; --tekst-2: #c5cfe6; --tekst-3: #8e99b6;
+  --akcent: #a9c8ff; --akcent-2: #cfe0ff; --na-akcencie: #0a1226; --cien-akcentu: rgba(130, 175, 255, .4);
+  --plama-1: #1c2a66; --plama-2: #3a62b8; --plama-3: #26346e; --plamy: .32;
+  --platek-1: #cfe0ff; --platek-2: #a9c8ff; --srodek: #070b18;
+  --gora: #121a3a;
+  color-scheme: dark;
+}
 :root[data-styl="klasyczny"] {
   --bg: #0e0f13; --bg-2: #16171c; --szklo: rgba(28, 30, 38, 0.72); --obwodka: rgba(255, 255, 255, 0.08);
   --tekst: #eceef4; --tekst-2: #c3c7d2; --tekst-3: #8b90a0;
@@ -133,7 +151,7 @@ header.gora { display: flex; align-items: center; justify-content: space-between
 .przycisk:focus-visible, .zakladka:focus-visible, .zdj:focus-visible, .styl:focus-visible, .wyglad:focus-visible, .etykieta:focus-visible, .porownanie:focus-within { outline: 2px solid var(--akcent); outline-offset: 3px; }
 
 /* przelacznik wygladu */
-.style { display: inline-grid; grid-template-columns: repeat(4, auto); gap: 6px; padding: 6px; border-radius: 28px; background: var(--szklo); box-shadow: inset 0 0 0 1px var(--obwodka); backdrop-filter: blur(14px); }
+.style { display: inline-grid; grid-template-columns: repeat(5, auto); gap: 6px; padding: 6px; border-radius: 28px; background: var(--szklo); box-shadow: inset 0 0 0 1px var(--obwodka); backdrop-filter: blur(14px); }
 .styl { border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 999px; background: transparent; color: var(--tekst-2); font: 700 15px 'Nunito', sans-serif; transition: background .25s, color .25s; }
 .styl:hover { color: var(--tekst); }
 .styl[aria-pressed="true"] { background: var(--akcent); color: var(--na-akcencie); }
@@ -145,6 +163,8 @@ header.gora { display: flex; align-items: center; justify-content: space-between
 .k-engawa-noc { background: linear-gradient(135deg, #10143a 55%, #ffb357 56%); }
 .k-satoyama { background: linear-gradient(135deg, #9cc77a 55%, #c8452f 56%); }
 .k-satoyama-noc { background: linear-gradient(135deg, #1d1650 55%, #ff7a4a 56%); }
+.k-ginsekai { background: linear-gradient(135deg, #dfeaf7 55%, #3d5a9e 56%); }
+.k-ginsekai-noc { background: linear-gradient(135deg, #0b1230 55%, #a9c8ff 56%); }
 .k-klasyczny { background: linear-gradient(135deg, #16171c 55%, #8b7cff 56%); }
 .przymiarka { margin-bottom: 12px; color: var(--tekst-3); font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
 
@@ -190,7 +210,7 @@ h2 { font-size: clamp(30px, 4.2vw, 46px); margin: 10px 0 14px; }
 .nr { color: var(--nr); font-weight: 800; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; }
 
 /* wyglady - karty */
-.wyglady { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.wyglady { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
 .wyglad { border: 0; padding: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; background: var(--szklo); border-radius: 18px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--obwodka); transition: transform .25s var(--ease), box-shadow .25s; }
 .wyglad:hover { transform: translateY(-4px); }
 .wyglad[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--akcent), 0 18px 40px -20px var(--cien-akcentu); }
@@ -252,7 +272,7 @@ footer .zrodla b { color: var(--tekst); }
 .pojaw { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .pojaw.jest { opacity: 1; transform: none; }
 
-@media (max-width: 760px) {
+@media (max-width: 920px) {
   .style { grid-template-columns: repeat(2, auto); border-radius: 24px; }
 }
 @media (max-width: 900px) {
@@ -311,6 +331,8 @@ footer .zrodla b { color: var(--tekst); }
       <button class="styl" data-styl="engawa-noc" aria-pressed="false"><span class="kropka k-engawa-noc"></span>Engawa noc</button>
       <button class="styl" data-styl="satoyama" aria-pressed="false"><span class="kropka k-satoyama"></span>Satoyama dzień</button>
       <button class="styl" data-styl="satoyama-noc" aria-pressed="false"><span class="kropka k-satoyama-noc"></span>Satoyama noc</button>
+      <button class="styl" data-styl="ginsekai" aria-pressed="false"><span class="kropka k-ginsekai"></span>Ginsekai dzień</button>
+      <button class="styl" data-styl="ginsekai-noc" aria-pressed="false"><span class="kropka k-ginsekai-noc"></span>Ginsekai noc</button>
       <button class="styl" data-styl="klasyczny" aria-pressed="false"><span class="kropka k-klasyczny"></span>Klasyczny</button>
     </div>
     <div class="cta" id="pobierz">
@@ -349,19 +371,21 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
 
   <section class="pojaw">
     <div class="naglowek srodek">
-      <span class="nr">Pięć wyglądów</span>
-      <h2>Jedna przeglądarka, <em>pięć nastrojów</em></h2>
+      <span class="nr">Sześć wyglądów</span>
+      <h2>Jedna przeglądarka, <em>sześć nastrojów</em></h2>
       <p>Każdy wygląd zmienia całą przeglądarkę: pasek, nową kartę, ustawienia i wszystkie strony Nazuny. Kliknięcie karty przebiera tę stronę w wybrany wygląd.</p>
     </div>
     <div class="wyglady">
-      <button class="wyglad" data-styl="mgla" aria-pressed="true"><img src="img/mgla-nowa-karta-m.jpg" srcset="img/mgla-nowa-karta-m.jpg 640w, img/mgla-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Lawendowa mgła</b><span>Miękkie fioletowe plamy i szklany pasek</span></button>
-      <button class="wyglad" data-styl="washi" aria-pressed="false"><img src="img/washi-nowa-karta-m.jpg" srcset="img/washi-nowa-karta-m.jpg 640w, img/washi-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Washi dzień</b><span>Kremowy papier i pastelowe drzewo sakury</span></button>
-      <button class="wyglad" data-styl="washi-noc" aria-pressed="false"><img src="img/washi-noc-nowa-karta-m.jpg" srcset="img/washi-noc-nowa-karta-m.jpg 640w, img/washi-noc-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Washi noc</b><span>Głęboka czerń i świecąca sakura</span></button>
-      <button class="wyglad" data-styl="engawa" aria-pressed="false"><img src="img/engawa-nowa-karta-m.jpg" srcset="img/engawa-nowa-karta-m.jpg 640w, img/engawa-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Engawa dzień</b><span>Ogród w słońcu i jasne drewno</span></button>
-      <button class="wyglad" data-styl="engawa-noc" aria-pressed="false"><img src="img/engawa-noc-nowa-karta-m.jpg" srcset="img/engawa-noc-nowa-karta-m.jpg 640w, img/engawa-noc-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Engawa noc</b><span>Księżyc, lampion i świetliki</span></button>
-      <button class="wyglad" data-styl="satoyama" aria-pressed="false"><img src="img/satoyama-nowa-karta-m.jpg" srcset="img/satoyama-nowa-karta-m.jpg 640w, img/satoyama-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Satoyama dzień</b><span>Wioska pod Fuji, żurawie nad polami</span></button>
-      <button class="wyglad" data-styl="satoyama-noc" aria-pressed="false"><img src="img/satoyama-noc-nowa-karta-m.jpg" srcset="img/satoyama-noc-nowa-karta-m.jpg 640w, img/satoyama-noc-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Satoyama noc</b><span>Festyn, lampiony i fajerwerki</span></button>
-      <button class="wyglad" data-styl="klasyczny" aria-pressed="false"><img src="img/klasyczny-nowa-karta-m.jpg" srcset="img/klasyczny-nowa-karta-m.jpg 640w, img/klasyczny-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="" width="640" height="400" loading="lazy"><b>Klasyczny</b><span>Prosty i stonowany, jasny albo ciemny</span></button>
+      <button class="wyglad" data-styl="mgla" aria-pressed="true"><img src="img/mgla-nowa-karta-m.jpg" srcset="img/mgla-nowa-karta-m.jpg 640w, img/mgla-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 220px" alt="" width="640" height="400" loading="lazy"><b>Lawendowa mgła</b><span>Miękkie fioletowe plamy i szklany pasek</span></button>
+      <button class="wyglad" data-styl="washi" aria-pressed="false"><img src="img/washi-nowa-karta-m.jpg" srcset="img/washi-nowa-karta-m.jpg 640w, img/washi-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 220px" alt="" width="640" height="400" loading="lazy"><b>Washi dzień</b><span>Kremowy papier i pastelowe drzewo sakury</span></button>
+      <button class="wyglad" data-styl="washi-noc" aria-pressed="false"><img src="img/washi-noc-nowa-karta-m.jpg" srcset="img/washi-noc-nowa-karta-m.jpg 640w, img/washi-noc-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 220px" alt="" width="640" height="400" loading="lazy"><b>Washi noc</b><span>Głęboka czerń i świecąca sakura</span></button>
+      <button class="wyglad" data-styl="engawa" aria-pressed="false"><img src="img/engawa-nowa-karta-m.jpg" srcset="img/engawa-nowa-karta-m.jpg 640w, img/engawa-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 220px" alt="" width="640" height="400" loading="lazy"><b>Engawa dzień</b><span>Ogród w słońcu i jasne drewno</span></button>
+      <button class="wyglad" data-styl="engawa-noc" aria-pressed="false"><img src="img/engawa-noc-nowa-karta-m.jpg" srcset="img/engawa-noc-nowa-karta-m.jpg 640w, img/engawa-noc-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 220px" alt="" width="640" height="400" loading="lazy"><b>Engawa noc</b><span>Księżyc, lampion i świetliki</span></button>
+      <button class="wyglad" data-styl="satoyama" aria-pressed="false"><img src="img/satoyama-nowa-karta-m.jpg" srcset="img/satoyama-nowa-karta-m.jpg 640w, img/satoyama-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 220px" alt="" width="640" height="400" loading="lazy"><b>Satoyama dzień</b><span>Wioska pod Fuji, żurawie nad polami</span></button>
+      <button class="wyglad" data-styl="satoyama-noc" aria-pressed="false"><img src="img/satoyama-noc-nowa-karta-m.jpg" srcset="img/satoyama-noc-nowa-karta-m.jpg 640w, img/satoyama-noc-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 220px" alt="" width="640" height="400" loading="lazy"><b>Satoyama noc</b><span>Festyn, lampiony i fajerwerki</span></button>
+      <button class="wyglad" data-styl="ginsekai" aria-pressed="false"><img src="img/ginsekai-nowa-karta-m.jpg" srcset="img/ginsekai-nowa-karta-m.jpg 640w, img/ginsekai-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 220px" alt="" width="640" height="400" loading="lazy"><b>Ginsekai dzień</b><span>Zaśnieżona dolina i pociąg na moście</span></button>
+      <button class="wyglad" data-styl="ginsekai-noc" aria-pressed="false"><img src="img/ginsekai-noc-nowa-karta-m.jpg" srcset="img/ginsekai-noc-nowa-karta-m.jpg 640w, img/ginsekai-noc-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 220px" alt="" width="640" height="400" loading="lazy"><b>Ginsekai noc</b><span>Stacja w świetle lampy i gwiazdy</span></button>
+      <button class="wyglad" data-styl="klasyczny" aria-pressed="false"><img src="img/klasyczny-nowa-karta-m.jpg" srcset="img/klasyczny-nowa-karta-m.jpg 640w, img/klasyczny-nowa-karta.jpg 1600w" sizes="(max-width: 900px) 46vw, 220px" alt="" width="640" height="400" loading="lazy"><b>Klasyczny</b><span>Prosty i stonowany, jasny albo ciemny</span></button>
     </div>
   </section>
 
@@ -419,6 +443,31 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
       </div>
     </div>
     <p class="do-tego">Do tego: przypinanie kart, zrzut całej strony do pliku, podgląd PDF, przenoszenie zakładek z innych przeglądarek i automatyczne aktualizacje.</p>
+  </section>
+
+  <section class="pojaw">
+    <div class="dwie">
+      <div class="tekst">
+        <span class="nr">Ginsekai</span>
+        <h2>Stacja <em>w srebrnym świecie</em></h2>
+        <p>Ginsekai to po japońsku krajobraz cały w śniegu. Mała wiejska stacja, a za nią lokalny pociąg na kamiennym moście. Pora zmienia się sama razem z przyciskiem słońca i księżyca albo na stałe w ustawieniach.</p>
+        <ul class="lista">
+          <li>Tablica z nazwą stacji: <span class="jp" lang="ja">なずな</span>, czyli "Nazuna"</li>
+          <li>Zegar na peronie, automat z napojami i czerwona łopata do śniegu</li>
+          <li>Za dnia biel i błękit, nocą granat, światło lampy i okna pociągu</li>
+          <li>Okno prywatne zostaje turkusowe, żeby od razu było widać różnicę</li>
+        </ul>
+      </div>
+      <div>
+        <div class="okno porownanie">
+          <img src="img/ginsekai-nowa-karta.jpg" alt="Ginsekai dzień" width="1600" height="1000" loading="lazy">
+          <div class="po"><img src="img/ginsekai-noc-nowa-karta.jpg" alt="Ginsekai noc" width="1600" height="1000" loading="lazy"></div>
+          <div class="suwak"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Porównanie Ginsekai za dnia i nocą">
+        </div>
+        <div class="podpisy"><span>Dzień</span><span>Noc</span></div>
+      </div>
+    </div>
   </section>
 
   <section class="pojaw">
@@ -516,7 +565,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
       <div class="cecha">
         <div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></div>
         <h3>Słońce i księżyc</h3>
-        <p>Jeden przycisk na pasku przełącza strony między jasnym a ciemnym. W Washi, Engawie i Satoyamie zmienia też porę dnia.</p>
+        <p>Jeden przycisk na pasku przełącza strony między jasnym a ciemnym. W Washi, Engawie, Satoyamie i Ginsekai zmienia też porę dnia.</p>
       </div>
     </div>
   </section>
@@ -544,7 +593,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
         <h2>Kilka kroków <em>i gotowe</em></h2>
         <p>Na powitanie Nazuna pyta o wygląd, pomaga zabrać zakładki z poprzedniej przeglądarki i pokazuje, jak chroni prywatność. Wszystko da się później zmienić w ustawieniach.</p>
         <ul class="lista">
-          <li>Lawendowa mgła, Washi, Engawa, Satoyama albo Klasyczny, z prawdziwym podglądem</li>
+          <li>Lawendowa mgła, Washi, Engawa, Satoyama, Ginsekai albo Klasyczny, z prawdziwym podglądem</li>
           <li>Zakładki z Chrome, Edge, Brave, Vivaldi, Opery i Firefoksa jednym kliknięciem</li>
           <li>Ekran powitalny można przywołać z menu</li>
         </ul>
@@ -595,7 +644,7 @@ printf '\n[nazuna]\nServer = https://github.com/patryktafel/nazuna-updates/relea
     </div>
     <div class="galeria">
       <a class="zdj" href="img/mgla-ustawienia.jpg"><div class="okno"><img src="img/mgla-ustawienia-m.jpg" srcset="img/mgla-ustawienia-m.jpg 640w, img/mgla-ustawienia.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Ustawienia w Lawendowej mgle" width="640" height="400" loading="lazy"></div><span>Mgła · ustawienia</span></a>
-      <a class="zdj" href="img/washi-ustawienia.jpg"><div class="okno"><img src="img/washi-ustawienia-m.jpg" srcset="img/washi-ustawienia-m.jpg 640w, img/washi-ustawienia.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Ustawienia wyglądu w Washi za dnia" width="640" height="400" loading="lazy"></div><span>Washi dzień · wygląd</span></a>
+      <a class="zdj" href="img/ginsekai-ustawienia.jpg"><div class="okno"><img src="img/ginsekai-ustawienia-m.jpg" srcset="img/ginsekai-ustawienia-m.jpg 640w, img/ginsekai-ustawienia.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Ustawienia wyglądu w Ginsekai za dnia" width="640" height="400" loading="lazy"></div><span>Ginsekai dzień · wygląd</span></a>
       <a class="zdj" href="img/engawa-noc-ustawienia.jpg"><div class="okno"><img src="img/engawa-noc-ustawienia-m.jpg" srcset="img/engawa-noc-ustawienia-m.jpg 640w, img/engawa-noc-ustawienia.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Ustawienia prywatności w Engawie nocą" width="640" height="400" loading="lazy"></div><span>Engawa noc · prywatność</span></a>
       <a class="zdj" href="img/satoyama-ustawienia.jpg"><div class="okno"><img src="img/satoyama-ustawienia-m.jpg" srcset="img/satoyama-ustawienia-m.jpg 640w, img/satoyama-ustawienia.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Lista skrótów klawiszowych w Satoyamie za dnia" width="640" height="400" loading="lazy"></div><span>Satoyama dzień · skróty</span></a>
       <a class="zdj" href="img/washi-noc-powitanie.jpg"><div class="okno"><img src="img/washi-noc-powitanie-m.jpg" srcset="img/washi-noc-powitanie-m.jpg 640w, img/washi-noc-powitanie.jpg 1600w" sizes="(max-width: 900px) 46vw, 270px" alt="Ekran powitalny w Washi nocą" width="640" height="400" loading="lazy"></div><span>Washi noc · powitanie</span></a>
@@ -636,6 +685,8 @@ var STYLE = {
   'engawa-noc': { tytul: 'ogrodzie przy księżycu.', opis: 'Engawa nocą: księżyc nad stawem, świetliki i ciepłe światło lampionu na granatowej czerni.' },
   'satoyama':  { tytul: 'wiosce pod Fuji.', opis: 'Satoyama za dnia: tradycyjne domy wśród pól ryżowych, klucz żurawi i góra Fuji w tle.' },
   'satoyama-noc': { tytul: 'blasku lampionów.', opis: 'Satoyama nocą: wieża z bębnem, sznury lampionów, stragany i fajerwerki nad Fuji.' },
+  'ginsekai':  { tytul: 'zaśnieżonej dolinie.', opis: 'Ginsekai za dnia: mała stacja, kamienny most i pociąg w słońcu na śniegu.' },
+  'ginsekai-noc': { tytul: 'srebrnym świecie nocą.', opis: 'Ginsekai nocą: światło lampy na peronie, okna pociągu i gwiazdy nad doliną.' },
   'klasyczny': { tytul: 'klasycznym wydaniu.', opis: 'Prosty i stonowany wygląd, jasny albo ciemny. Dla tych, którzy wolą bez ozdobników.' }
 };
 function ustawStyl(styl, przewin) {
@@ -704,7 +755,7 @@ document.querySelectorAll('.zakladki').forEach(function (lista) {
     obrazy.forEach(function (img, i) { img.classList.toggle('widoczne', i === Number(b.dataset.img)); });
   });
 });
-// suwaki dzien / noc (Satoyama, Engawa, Washi)
+// suwaki dzien / noc (Ginsekai, Satoyama, Engawa, Washi)
 document.querySelectorAll('.porownanie').forEach(function (por) {
   por.querySelector('input').addEventListener('input', function (e) { por.style.setProperty('--x', e.target.value + '%'); });
 });
